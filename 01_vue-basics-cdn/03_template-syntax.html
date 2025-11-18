@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+<div id="step01">
+    <h3>텍스트 보간/v-text/v-html</h3>
+    <!--
+        텍스트 보간법, 머스타취 문법 : 반응형 값을 화면에 출력할 때 사용
+    -->
+    <p>message: {{ message }}</p>
+    <!--
+        v-text 디렉티브 : 요소의 textContent 전체를 message로 교체한다.
+    -->
+    <p v-text="message"></p>
+    <p v-text="'message: ' + message"></p>
+    <!--
+        v-html 디렉티브
+        문자열을 HTML 코드로 해석해서 렌더링 한다.
+        단, 외부 입력에 v-html을 사용할 경우 XSS 공격에 취약하므로 신뢰할 수 있는 데이터에만 사용한다.
+    -->
+    <p>{{ richText }}</p>
+    <p v-html="richText"></p>
+</div>
+<div id="step02">
+    <h3>속성 바인딩(v-bind / : )</h3>
+    <!--
+        v-bind: 의 축약형은 : 이다.
+        HTML 속성(id, class, src, href 등)에 반응형 값을 연결할 때 사용한다.
+    -->
+    <div v-bind:id="elementId">elementId : {{ elementId }}</div>
+    <div :id="elementId">elementId : {{ elementId }}</div>
+    <h3>disabled 속성 바인딩</h3>
+    <input :value="disabledLabel" :disabled="isDisabled">
+    <button @click="toggleDisable">
+        상태 토글 : {{ isDisabled }}
+    </button>
+</div>
+<script>
+    const { createApp, ref } = Vue;
+    createApp({
+        setup() {
+            const message = ref('Hello, Vue!');
+            const richText = ref('<span style="color:red;">HTML 입니다.</span>');
+
+            return {
+                message,
+                richText
+            }
+        }
+    }).mount('#step01');
+    createApp({
+        setup() {
+            const elementId = ref('area');
+            const disabledLabel = ref('값을 입력하세요');
+            const isDisabled = ref(false);
+            const toggleDisable = () => {
+                isDisabled.value = !isDisabled.value;
+            };
+            return {
+                elementId,
+                disabledLabel,
+                isDisabled,
+                toggleDisable
+            }
+        }
+    }).mount('#step02');
+</script>
+</body>
+</html>
