@@ -19,6 +19,9 @@
     <h3>ref count</h3>
     <p>count : {{ count }}</p>
     <button @click="increase">count 값 증가</button>
+    <p>badCount : {{ badCount }}</p>
+    <button @click="increaseBadCount">count 값 증가</button>
+
     <h3>reactive user</h3>
     <p>user.name : {{ user.name }}</p>
     <p>user.age : {{ user.age }}</p>
@@ -58,6 +61,14 @@
                 age : 20
             }); // 객체 전체를 반응형 상태로 관리
 
+            // reactive는 "객체"를 Proxy로 감싸서 반응형으로 만드는데
+            // 숫자처럼 객체가 아닌 값에 reactive(0)을 쓰면 Vue는 0을 그대로 돌려준다. (반응형X)
+            let badCount = reactive(0);
+            const increaseBadCount = () => {
+                badCount++;
+                console.log('badCount', badCount);
+            }
+
             const increase = () => {
                 // ref로 만든 값은 .value로 읽고 쓴다.
                 count.value++;
@@ -71,7 +82,9 @@
             return {
                 count,
                 user,
+                badCount,
                 increase,
+                increaseBadCount,
                 changeUser
             }
         }
