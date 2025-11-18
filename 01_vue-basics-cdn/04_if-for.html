@@ -48,18 +48,29 @@
             {{ item }}
         </li>
     </ul>
+    <h2>객체 반복</h2>
+    <ul>
+        <li v-for="(value, key, index) in profile">
+            {{ index }} / {{ key }} : {{ value }}
+        </li>
+    </ul>
+    <h2>숫자 범위 반복</h2>
+    <ul>
+        <li v-for="n in 10">
+            {{ n }}
+        </li>
+    </ul>
+    <h4>v-for와 v-if 함께 사용 + :key 사용</h4>
+    <ul>
+        <template v-for="item in products" :key="item.id">
+            <li v-if="item.inStock">
+                {{ item.name }}
+            </li>
+        </template>
+    </ul>
 </div>
 <script>
-    const { createApp, ref } = Vue;
-
-    createApp({
-        setup() {
-            const items = ref(['apple', 'banana', 'melon', 'orange']);
-            return {
-                items
-            }
-        }
-    }).mount("#step02");
+    const { createApp, ref, reactive } = Vue;
 
     createApp({
         setup() {
@@ -84,6 +95,27 @@
             }
         }
     }).mount('#step01');
+
+    createApp({
+        setup() {
+            const items = ref(['apple', 'banana', 'melon', 'orange']);
+            const profile = reactive({
+                name : '홍길동',
+                age : 20,
+                address : '서울시 동작구'
+            });
+            const products = ref([
+                { id : 1, name : '노트북', inStock : true },
+                { id : 2, name : '키보드', inStock : false },
+                { id : 3, name : '마우스', inStock : true },
+            ]);
+            return {
+                items,
+                profile,
+                products
+            }
+        }
+    }).mount("#step02");
 </script>
 </body>
 </html>
