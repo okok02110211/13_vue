@@ -286,20 +286,55 @@
             ]);
 
             // 남은 할 일 수 계산
-            const remainingCount = 0;
+            const remainingCount = computed(() =>
+                todos.value.filter(todo => !todo.done).length
+            );
 
-            const addTodo = () => {};
+            const addTodo = () => {
+                if (!newTodo.value) return; // 입력 양식에 값이 있을 경우만 추가 작업 실행
 
-            const toggleTodo = () => {};
+                const nextId =
+                    todos.value.length === 0 ?
+                        1
+                        : Math.max(...todos.value.map(t => t.id)) + 1;
 
-            const removeTodo = () => {};
+                todos.value.push({
+                    id : nextId,
+                    text : newTodo.value,
+                    done : false
+                });
 
-            const clearDone = () => {};
+                newTodo.value = '';
+            };
+
+            const toggleTodo = (id) => {
+                const target = todos.value.find(t => t.id === id);
+                if(!target) return;
+                target.done = !target.done;
+            };
+
+            const removeTodo = (id) => {
+                todos.value = todos.value.filter(t => t.id !== id);
+            };
+
+            const clearDone = () => {
+                todos.value = todos.value.filter(t => !t.done);
+            };
 
             // watch를 이용해 todos가 바뀔 때마다 localStorage에 저장
+            watch(
+                todos,
+                (newTodos) => {
+                    localStorage.setItem('vue-todos', JSON.stringify(newTodos))
+                },
+                { deep : true } // 객체 내부의 속성 변경까지 감지
+            );
 
             // 페이지 로드 시 localStorage에 저장된 값이 있으면 불러오기
-
+            const saved = localStorage.getItem('vue-todos');
+            if(saved) {
+                todos.value = JSON.parse(saved);
+            }
 
             return {
                 newTodo,
