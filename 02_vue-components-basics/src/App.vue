@@ -4,6 +4,7 @@
 -->
 <script setup>
 import MyComponent from "@/components/00_components/MyComponent.vue";
+import PropsParent from "@/components/01_props/PropsParent.vue";
 </script>
 <!--
   사용자 화면에 보여지는 부분을 내보낼 때 작성하는 공간
@@ -15,6 +16,10 @@ import MyComponent from "@/components/00_components/MyComponent.vue";
     <h3>단일 컴포넌트 기본 구조</h3>
     <MyComponent/>
   </header>
+  <main>
+    <h1>01. Props & Emit 기본</h1>
+    <PropsParent/>
+  </main>
 </template>
 
 <!--
