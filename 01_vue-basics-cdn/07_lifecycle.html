@@ -8,12 +8,29 @@
 </head>
 <body>
 <div id="step01">
-    <h1>nextTick예제</h1>
+    <h1>nextTick 예제</h1>
     <h3>{{message}}</h3>
     <button @click="updateMessage">메세지 수정</button>
 </div>
+<div id="step02">
+    <h1>LifeCycle 함수 테스트</h1>
+    <button @click="show = !show">
+        {{ show ? '언마운트' : '마운트' }}
+    </button>
+    <child-demo v-if="show"></child-demo>
+</div>
 <script>
-    const { createApp, ref, nextTick } = Vue;
+    const {
+        createApp,
+        ref,
+        nextTick,
+        onBeforeMount,
+        onMounted,
+        onBeforeUpdate,
+        onUpdated,
+        onBeforeUnmount,
+        onUnmounted
+    } = Vue;
     createApp({
         setup() {
             const message = ref('변경 전');
@@ -33,6 +50,50 @@
             return { message, updateMessage }
         }
     }).mount('#step01');
+
+    // 자식 컴포넌트
+    const ChildDemo = {
+        template : `
+        <div>
+            <button @click="startLoading">로딩 시작</button>
+            <button @click="toggleHighlight">하이라이트 토글</button>
+            <div ref="contentRef">
+                <div v-if="!loadingState">로딩을 준비합니다.</div>
+                <div v-else :class="{ lightgray : isHighlighted }">컨텐츠 표시 중</div>
+            </div>
+        </div>
+        `,
+        setup() {
+            const loadingState = ref(false);
+            const isHighlighted = ref(false);
+            const contentRef = ref(null);
+
+            const startLoading = () => {
+                loadingState.value = true;
+            };
+            const toggleHighlight = () => {
+                isHighlighted.value = !isHighlighted.value;
+            };
+
+            return {
+                loadingState,
+                isHighlighted,
+                contentRef,
+                startLoading,
+                toggleHighlight
+            }
+        }
+    };
+
+    const app = createApp({
+        setup(){
+            const show = ref(true);
+            return { show }
+        }
+    });
+    app.component('child-demo', ChildDemo);
+    app.mount('#step01');
+
 </script>
 </body>
 </html>
