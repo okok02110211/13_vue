@@ -3,8 +3,10 @@
 import SlotChild from "@/components/02_slot/SlotChild.vue";
 import {reactive, ref} from "vue";
 import NamedSlotChild from "@/components/02_slot/NamedSlotChild.vue";
+import DynamicSlotChild from "@/components/02_slot/DynamicSlotChild.vue";
 
 const slotData = ref('hello slot');
+const dynamicName = ref('north');
 
 const obj = reactive({
   name : 'Vue',
@@ -46,7 +48,18 @@ const obj = reactive({
     </NamedSlotChild>
   </div>
 
-
+  <div class="block">
+    <h3>DynamicSlot 테스트</h3>
+    <input type="text" v-model="dynamicName"/>
+    <!--
+     DynamicSlotChild는 4분할 레이아웃 틀만 책임지고 어디에 어떤 내용을 넣을지는 부모가 런타임에 선택
+    -->
+    <DynamicSlotChild>
+      <template #[dynamicName]>
+        {{ dynamicName }} : 입력 된 값이 slot 의 name과 일치할 때 나타남!!!
+      </template>
+    </DynamicSlotChild>
+  </div>
 
 </div>
 </template>
