@@ -2,6 +2,7 @@
 
 import SlotChild from "@/components/02_slot/SlotChild.vue";
 import {reactive, ref} from "vue";
+import NamedSlotChild from "@/components/02_slot/NamedSlotChild.vue";
 
 const slotData = ref('hello slot');
 
@@ -26,9 +27,33 @@ const obj = reactive({
       <h3>{{ slotData }}</h3>
     </SlotChild>
   </div>
+
+  <div class="block">
+    <h3>NamedSlot 테스트</h3>
+    <NamedSlotChild>
+      <!-- title 같은 영역에 대응 -->
+      <template v-slot:name>
+        <h1>name : {{ obj.name }}</h1>
+      </template>
+      <!-- 설명 같은 영역에 대응 -->
+      <template v-slot:founder>
+        <p>founder : {{ obj.founder }}</p>
+      </template>
+      <!-- 이미지 영역에 대응 -->
+      <template v-slot:img>
+        <img :src="obj.img" :alt="obj.name">
+      </template>
+    </NamedSlotChild>
+  </div>
+
+
+
 </div>
 </template>
 
 <style scoped>
-
+img {
+  width : 200px;
+  height : 200px;
+}
 </style>
