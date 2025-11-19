@@ -3,8 +3,11 @@
 import PropsChild from "@/components/01_props/PropsChild.vue";
 import DarkMode from "@/components/01_props/DarkMode.vue";
 import {ref} from "vue";
+import ReadOnlyProps from "@/components/01_props/ReadOnlyProps.vue";
 
 const darkState = ref(false);
+const readValue = ref('읽기 전용 값');
+
 const toggleDarkMode = () => {
   darkState.value = !darkState.value;
 }
@@ -45,6 +48,13 @@ const toggleDarkMode = () => {
     <DarkMode @toggle="toggleDarkMode"/>
   </div>
 
+  <div class="block">
+    <h2>Props Read Only 테스트</h2>
+    부모의 value : <input type="text" v-model="readValue"/>
+    <ReadOnlyProps
+      :read-value="readValue"
+    />
+  </div>
 
 
 
