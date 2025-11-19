@@ -1,14 +1,21 @@
-<script setup lang="ts">
+<script setup>
 
 import PropsChild from "@/components/01_props/PropsChild.vue";
 import DarkMode from "@/components/01_props/DarkMode.vue";
+import {ref} from "vue";
+
+const darkState = ref(false);
+const toggleDarkMode = () => {
+  darkState.value = !darkState.value;
+}
 </script>
 
 <template>
-<div :class="{ container : true }">
+<div :class="{ container : true, dark : darkState }">
 
   <h2>01. Props & Emit 예제</h2>
   <div class="block">
+    <h2>Props 전달</h2>
     <!--
     부모 컴포넌트에서 자식 컴포넌트로 props 전달
   -->
@@ -32,6 +39,9 @@ import DarkMode from "@/components/01_props/DarkMode.vue";
   <div class="block">
     <h2>emit으로 부모 상태 변경</h2>
     현재 다크모드 상태 : {{ darkState ? 'ON' : 'OFF'}}
+    <!--
+      DarkMode 컴포넌트가 toggle 이벤트를 emit 하면 부모의 toggleDarkMode 함수가 실행
+    -->
     <DarkMode @toggle="toggleDarkMode"/>
   </div>
 
