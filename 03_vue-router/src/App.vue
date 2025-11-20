@@ -15,8 +15,20 @@
       <nav>
         <RouterLink to="/">HOME</RouterLink>
         <RouterLink to="/pathvariable/1">PathVariable</RouterLink>
-        <RouterLink to="/querystring?name=홍길동&age=0">QueryString</RouterLink>
+        <RouterLink to="/querystring?name=홍길동&age=20">QueryString</RouterLink>
       </nav>
+
+      <h2>Nested Router</h2>
+      <nav>
+        <!--
+          /nested는 레이아웃, 그 안쪽 RouterView에 children이 표시되게 한다.
+        -->
+        <RouterLink to="/nested/home">중첩 HOME VIEW</RouterLink>
+        <RouterLink to="/nested/other">중첩 OTHER VIEW</RouterLink>
+      </nav>
+
+
+
     </div>
   </header>
   <main>
