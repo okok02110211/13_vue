@@ -106,6 +106,17 @@ const loadDetail = async () => {
   // 2) fetchProductDetail(productCode) 호출
   // 3) product.value 설정
   // 4) 에러 처리
+  loading.value = true; // api 호출 시작
+  errorMessage.value = '';
+  try {
+    const result = await fetchProductDetail(productCode);
+    product.value = result.product;
+  } catch(e) {
+    errorMessage.value = e.message || '상세 조회 중 오류가 발생했습니다'
+  } finally {
+    loading.value = false;  // api 호출 종료
+  }
+
 };
 
 // 목록, 수정, 삭제 동작
@@ -127,7 +138,7 @@ const onDelete = () => {
 };
 
 onMounted(() => {
-  // TODO: loadDetail 호출
+  loadDetail();
 });
 </script>
 

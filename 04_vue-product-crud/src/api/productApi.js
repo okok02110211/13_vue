@@ -23,6 +23,8 @@ export async function fetchProductDetail(productCode) {
     // TODO:
     // 1) api.get(`/products/${productCode}`)
     // 2) res.data.data 반환
+    const res = await api.get(`/products/${productCode}`)
+    return res.data.data;
 }
 
 export async function createProduct(form) {
