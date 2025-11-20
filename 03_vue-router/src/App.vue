@@ -1,7 +1,33 @@
-<script setup></script>
+<script setup>
+</script>
 
 <template>
-  
+  <header>
+    <div class="wrapper">
+      <h1>Vue Router 테스트</h1>
+      <hr>
+      <h2>Basic Router</h2>
+      <!--
+        RouterLink
+        a 태그처럼 동작하지만 전체 새로고침 없이 URL만 변경해준다.
+        to 속성에 route 경로를 적는다.
+       -->
+      <nav>
+        <RouterLink to="/">HOME</RouterLink>
+        <RouterLink to="/pathvariable/1">PathVariable</RouterLink>
+        <RouterLink to="/querystring?name=홍길동&age=0">QueryString</RouterLink>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <!--
+      RouterView
+      현재 URL에 매칭 되는 컴포넌트를 이 자리에 렌더링 한다.
+      header, nav는 그대로 유지 되고 내용만 교체되는 구조가 된다.
+    -->
+    <RouterView/>
+  </main>
+
 </template>
 
 <style scoped>
