@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from "@/views/01_router/HomeView.vue";
+import PathVariableView from "@/views/01_router/PathVariableView.vue";
+import QueryStringView from "@/views/01_router/QueryStringView.vue";
 
 const routes = [
     {
@@ -8,10 +10,14 @@ const routes = [
         component : HomeView
     },
     {
-        path : '/pathvariable/:id'
+        path : '/pathvariable/:id',
+        name : 'path-variable',
+        component: PathVariableView
     },
     {
-        path : '/querystring'
+        path : '/querystring',
+        name : 'query-string',
+        component: QueryStringView
     }
 ];
 
