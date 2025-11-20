@@ -27,6 +27,11 @@
         <RouterLink to="/nested/other">중첩 OTHER VIEW</RouterLink>
       </nav>
 
+      <h2>Auth + Guard 예제</h2>
+      <nav>
+        <RouterLink to="/login">Login</RouterLink>
+        <RouterLink to="/mypage">MyPage(인증 필요 화면)</RouterLink>
+      </nav>
 
 
     </div>
