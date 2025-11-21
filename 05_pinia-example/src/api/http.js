@@ -10,9 +10,10 @@ const api = axios.create({
 api.interceptors.request.use(
     (config) => {
         const authStore = useAuthStore();
-
         // TODO: accessToken 을 읽어서 Authorization 헤더에 Bearer 토큰으로 설정하는 로직 작성
-
+        if(authStore.accessToken && !config.headers.Authorization) {
+            config.headers.Authorization = `Bearer ${authStore.accessToken}`
+        }
         return config;
     },
     (error) => Promise.reject(error),

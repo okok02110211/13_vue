@@ -40,6 +40,16 @@ const onSubmit = async () => {
   }
 
   // TODO: authStore.login 호출 및 redirect 처리, 실패 시 errorMessage 설정 로직 작성
+  const result = await authStore.login(form);
+
+  if(!result.success) {
+    errorMessage.value = result.message;
+    return;
+  }
+
+  const redirect = route.query.redirect || '/'
+  router.push(redirect);
+
 };
 
 const goRegister = () => {

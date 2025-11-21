@@ -43,6 +43,17 @@ const onSubmit = async () => {
 
   try {
     // TODO: registerApi 호출 및 성공/실패에 따른 ElMessage, 라우팅 처리 로직 작성
+    const res = await registerApi(form);
+    const { success, message } = res.data;
+
+    if(success) {
+      ElMessage.success('회원 가입이 완료 되었습니다. 로그인 해주세요.')
+      router.push({ name : 'login' })
+    } else {
+      ElMessage.error(message || '회원가입에 실패했습니다.')
+    }
+  } catch (e) {
+    ElMessage.error(e.response?.data?.message || '회원 가입 요청 중 오류 발생')
   } finally {
     loading.value = false;
   }
