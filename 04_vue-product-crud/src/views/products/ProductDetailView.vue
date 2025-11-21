@@ -99,6 +99,10 @@ const errorMessage = ref('');
 const productCode = Number(route.params.productCode);
 
 // TODO: 상세 조회 함수 구현
+// 1) loading=true
+// 2) fetchProductDetail(productCode) 호출
+// 3) product.value 설정
+// 4) 에러 처리
 const loadDetail = async () => {
   loading.value = true; // api 호출 시작
   errorMessage.value = '';
