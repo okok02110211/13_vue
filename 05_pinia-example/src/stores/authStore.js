@@ -143,11 +143,30 @@ export const useAuthStore = defineStore('auth', () => {
           errorMessage 를 반환하여 화면에서 표시할 수 있게 한다.
     */
     const login = async ({ username, password }) => {
-        // TODO: loginApi 호출 및 응답 처리, accessToken / user 설정 로직 작성
-        return {
-            success: false,
-            message: '로그인 로직 작성 필요',
-        };
+        loading.value = true;
+
+        try {
+            const res = await loginApi(username, password)
+            const { success, data, message } = res.data;
+            if(!success) {
+                return {
+                    success: false,
+                    message: message || '로그인에 실패했습니다.'
+                }
+            }
+
+            setAccessToken(data.accessToken)
+            setUserFromToken(data.accessToken)
+
+            return { success : true }
+        } catch(e) {
+            return {
+                success: false,
+                message: e.response?.data?.message || '로그인 신청 중 오류가 발생했습니다.'
+            }
+        } finally {
+            loading.value = false;
+        }
     };
 
     /*
@@ -159,7 +178,20 @@ export const useAuthStore = defineStore('auth', () => {
         (실제 clearAuthState 호출은 인터셉터에서 수행)
     */
     const refreshTokens = async () => {
-        // TODO: refreshApi 호출 및 응답 처리, 재발급 실패 시 상태 초기화 로직 작성
+
+        try {
+            const res = await refreshApi()
+            const { success, data, message } = res.data;
+            if(!success) {
+                throw new Error(message || '토큰 재발급 실패')
+            }
+            setAccessToken(data.accessToken)
+            setUserFromToken(data.accessToken)
+        } catch(e) {
+            setAccessToken(null)
+            setUser(null)
+            throw e;
+        }
     };
 
     /*
