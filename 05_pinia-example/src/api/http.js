@@ -36,6 +36,22 @@ api.interceptors.response.use(
 
         // TODO: 401 응답 처리 및 토큰 재발급, 재시도, clearAuthState 호출 등 인터셉터 로직 작성
 
+        // 401이 아닌 상황은 그대로 throw
+        if(status !== 401) return Promise.reject(error);
+
+        // auth 관련 엔드포인트의 401의 무한 루프 방지를 위해 그대로 throw
+        if(url.includes('/api/v1/auth/')) return Promise.reject(error);
+
+        // access token이 없는 상황도 그대로 throw
+        if(!authStore.accessToken) return Promise.reject(error);
+
+        // 이미 재시도한 요청이면 그대로 실패
+        if(originalRequest._retry) return Promise.reject(error);
+
+        // 일반 보호 API의 401 중 한 번만 refresh 시도
+        if(isRefreshing) return Promise.reject(error);
+
+
         return Promise.reject(error);
     },
 );
