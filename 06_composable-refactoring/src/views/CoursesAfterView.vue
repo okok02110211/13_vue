@@ -1,5 +1,7 @@
 <script setup>
+import {useCourses} from "@/composables/useCourses.js";
 
+const { loading, error, searchKeyword, levelFilter, filteredCourses } = useCourses();
 </script>
 
 <template>
