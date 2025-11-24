@@ -9,6 +9,9 @@ const api = axios.create({
 // Request 인터셉터: Authorization 헤더 자동 부착
 api.interceptors.request.use(
     (config) => {
+        // 해당 플래그가 있을 경우 header에 access token을 부착하지 않고 요청을 수행함
+        if(config.skipAuth) return config;
+        
         const authStore = useAuthStore();
         // TODO: accessToken 을 읽어서 Authorization 헤더에 Bearer 토큰으로 설정하는 로직 작성
         if(authStore.accessToken && !config.headers.Authorization) {
@@ -51,8 +54,21 @@ api.interceptors.response.use(
         // 일반 보호 API의 401 중 한 번만 refresh 시도
         if(isRefreshing) return Promise.reject(error);
 
+        originalRequest._retry = true;
+        isRefreshing = true;
 
-        return Promise.reject(error);
+        try {
+            await authStore.refreshTokens();
+            isRefreshing = false;
+
+            // 401로 실패했던 기존 요청을 다시 수행
+            originalRequest.headers.Authorization = `Bearer ${authStore.accessToken}`;
+            return api(originalRequest);
+        } catch(e) {
+            isRefreshing = false;
+            authStore.clearAuthState();
+            return Promise.reject(e);
+        }
     },
 );
 
